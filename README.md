@@ -1,5 +1,9 @@
 # Photo print, crop and megapixel calculator
 
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/blureshot/photo-print-crop-megapixel-calc)
+
+Homebrew (macOS, Linux): `brew install blureshot/tap/photo-print-crop-megapixel-calc`
+
 **Open it:** https://blureshot.github.io/photo-print-crop-megapixel-calc/
 
 Small math for anyone who prints photos: family archives, old scans, phone pictures. Give it pixels and a paper size and it tells you:
