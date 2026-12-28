@@ -80,6 +80,16 @@ P.scanDpi('4x6in', 'A3', 300);            // { dpi: 1200, exactDpi: ..., scanPx:
 P.viewingPpi(50, 'cm');                   // 174.6
 ```
 
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```
+docker run --rm ghcr.io/blureshot/photo-print-crop-megapixel-calc scan 10x15cm 30x45cm
+docker run --rm ghcr.io/blureshot/photo-print-crop-megapixel-calc print 4032x3024 A4
+docker run --rm ghcr.io/blureshot/photo-print-crop-megapixel-calc max 6000x4000 --ppi 240
+```
+
 ## Tests
 
 ```
