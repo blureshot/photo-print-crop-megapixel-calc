@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Photo Print Crop and Megapixel Calculator: scan DPI, effective PPI, max print size</title>
+<meta name="description" content="How sharp will this photo print? Crop to 10x15, 20x30, A4 or 8x10, see the effective PPI, the largest print at 300/240/150 PPI, the scan DPI an old print needs for an enlargement and the PPI for a viewing distance. Runs in the browser.">
+<link rel="canonical" href="https://blureshot.github.io/photo-print-crop-megapixel-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%239a3412'/%3E%3Crect x='3' y='3' width='10' height='10' rx='1' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M3 10l3-3 3 3 2-2 2 2' fill='none' stroke='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Photo print, crop and megapixel calculator</h1>
+  <p class="lead">Will this photo hold up at 20 x 30 cm? How much of it does an 8 x 10 crop cut? What DPI should an old 4 x 6 print be scanned at for a poster? Plain math on pixels and sizes, in your browser. No image is uploaded or even opened.</p>
+</header>
+
+<main class="grid">
+  <section class="card" id="file">
+    <h2>1. A photo you already have</h2>
+    <div class="two">
+      <label>Width, px<input id="pw" inputmode="numeric" value="4032"></label>
+      <label>Height, px<input id="ph" inputmode="numeric" value="3024"></label>
+    </div>
+    <label>Print size<select id="pPrint"></select></label>
+    <div class="totals">
+      <div class="big"><span>Effective PPI</span><strong id="fPpi"></strong><em id="fGrade"></em></div>
+      <div><span>After crop</span><strong id="fCrop"></strong><em id="fLost"></em></div>
+      <div><span>Megapixels</span><strong id="fMp"></strong><em id="fNeed"></em></div>
+    </div>
+    <h3>Largest print</h3>
+    <div class="tablewrap"><table id="fMax"><thead><tr><th>PPI</th><th class="num">inches</th><th class="num">cm</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card" id="scan">
+    <h2>2. Scanning an old print</h2>
+    <label>Original print<select id="sOrig"></select></label>
+    <label>Print it at<select id="sPrint"></select></label>
+    <label>Target PPI<select id="sPpi"><option>300</option><option>240</option><option>200</option><option>150</option></select></label>
+    <div class="totals">
+      <div class="big"><span>Scan at</span><strong id="sDpi"></strong><em id="sExact"></em></div>
+      <div><span>Scan size</span><strong id="sPx"></strong><em id="sMp"></em></div>
+      <div><span>TIFF</span><strong id="sTiff"></strong><em id="sTiff48"></em></div>
+    </div>
+    <p class="hint" id="sCrop"></p>
+  </section>
+
+  <section class="card" id="region">
+    <h2>3. Cropping in on a detail</h2>
+    <p class="hint">One face in a group photo, a house in a street scene. How big can that part be printed?</p>
+    <div class="two">
+      <label>Keep, % of width<input id="rw" inputmode="decimal" value="25"></label>
+      <label>Keep, % of height<input id="rh" inputmode="decimal" value="25"></label>
+    </div>
+    <label>Print size<select id="rPrint"></select></label>
+    <div class="totals">
+      <div class="big"><span>Detail</span><strong id="rPx"></strong><em id="rMp"></em></div>
+      <div><span>At 300 PPI</span><strong id="r300"></strong><em>largest print</em></div>
+      <div><span>At chosen size</span><strong id="rPpi"></strong><em id="rGrade"></em></div>
+    </div>
+    <p class="hint">Uses the pixel size from card 1.</p>
+  </section>
+
+  <section class="card" id="dist">
+    <h2>4. Viewing distance</h2>
+    <label>Viewed from, cm<input id="dcm" inputmode="decimal" value="50"></label>
+    <div class="totals">
+      <div class="big"><span>PPI the eye resolves</span><strong id="dPpi"></strong><em>1 arc minute acuity</em></div>
+      <div><span>150 PPI looks sharp from</span><strong id="d150"></strong><em>and farther</em></div>
+    </div>
+    <p class="hint">A wall print seen from 2 m does not need the 300 PPI of a photo held in the hand.</p>
+  </section>
+</main>
+
+<section class="notes">
+  <h2>How it calculates</h2>
+  <ul>
+    <li><strong>Pixels for a print</strong> = inches x PPI on each side (1 inch = 2.54 cm). A4 at 300 PPI is 2480 x 3508 px.</li>
+    <li><strong>Crop</strong>: the image is cropped to the shape of the paper so it fills the print, long side against long side. A 3:2 camera file on 8 x 10 (5:4) loses 16.7 % of its area.</li>
+    <li><strong>Effective PPI</strong> = pixels left on the long side / long side of the print in inches. Grades: 300 and up excellent, 240 very good, 200 good, 150 fine at arm's length, 100 soft up close but fine on a wall.</li>
+    <li><strong>Scan DPI</strong> = target PPI x enlargement (print size / original size, the larger of the two sides), rounded up to a common scanner setting: 300, 400, 600, 800, 1200, 1600, 2400, 3200, 4800, 6400.</li>
+    <li><strong>TIFF size</strong>: 3 bytes per pixel for 24-bit color, 6 for 48-bit, without compression.</li>
+    <li><strong>Viewing distance</strong>: with 1 arc minute of visual acuity the eye resolves 1 / (distance x tan(1/60 degree)) pixels per inch: about 286 PPI at 30 cm and 175 PPI at 50 cm.</li>
+    <li>Pixels are not the whole story: focus, motion blur, film grain and JPEG compression decide how a print looks too. Upscaling adds pixels, not detail that was never captured.</li>
+  </ul>
+  <p>Command line version, tests and source: <a href="https://github.com/blureshot/photo-print-crop-megapixel-calc">github.com/blureshot/photo-print-crop-megapixel-calc</a> (MIT). Related: <a href="https://blureshot.github.io/photo-scan-dpi-print-calc/">scan DPI calculator for negatives and Polaroids</a>.</p>
+</section>
+<footer>
+  <p>Old photo faded, torn or scratched before you print it? <a href="https://erapic.com/?utm_source=github&amp;utm_campaign=scan-dpi-calc">EraPic</a> restores and colorizes old family photos.</p>
+</footer>
+<script src="src/photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

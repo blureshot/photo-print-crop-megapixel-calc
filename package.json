@@ -1,0 +1,11 @@
+{
+  "name": "photo-print-crop-megapixel-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Photo print calculator: crop to 10x15, 20x30, A4 or 8x10, effective PPI and sharpness grade, largest print at 300/240/150 PPI, scan DPI for enlarging old prints, megapixels and viewing distance. Browser page and Node CLI, no dependencies.",
+  "license": "MIT",
+  "bin": { "photo-calc": "bin/photo-calc.js" },
+  "main": "src/photo.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js" }
+}
